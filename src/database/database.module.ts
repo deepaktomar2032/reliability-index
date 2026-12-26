@@ -3,6 +3,7 @@ import type { Knex } from 'knex'
 
 import { AccountModel } from 'src/account/models/account.model'
 import { MerchantCategoryModel } from 'src/merchant/models/merchant-category.model'
+import { TransactionModel } from 'src/transaction/models/transaction.model'
 import { UserModel } from 'src/user/models/user.model'
 
 import { DatabaseConnection } from './database-connection'
@@ -10,7 +11,7 @@ import type { BaseModel } from './models/base.model'
 
 export const KNEX_CONNECTION: string = 'KnexConnection'
 
-const MODELS: (typeof BaseModel)[] = [UserModel, AccountModel, MerchantCategoryModel]
+const MODELS: (typeof BaseModel)[] = [UserModel, AccountModel, MerchantCategoryModel, TransactionModel]
 
 const MODEL_PROVIDERS: Provider[] = MODELS.map((model: typeof BaseModel): Provider => ({
     provide: model.name,

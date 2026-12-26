@@ -26,3 +26,17 @@ CREATE TABLE merchant_categories (
   name            TEXT NOT NULL,
   category_group  TEXT NOT NULL
 );
+
+CREATE TABLE transactions (
+  id                    UUID PRIMARY KEY DEFAULT uuidv7(),
+  created_at            TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at            TIMESTAMPTZ NOT NULL DEFAULT now(),
+  provider_id           TEXT NOT NULL UNIQUE,
+  account_id            UUID NOT NULL REFERENCES accounts (id) ON DELETE CASCADE,
+  merchant_category_id  UUID NOT NULL REFERENCES merchant_categories (id),
+  transaction_date      DATE NOT NULL,
+  amount_cents          BIGINT NOT NULL,
+  currency              TEXT NOT NULL CHECK (char_length(currency) = 3),
+  merchant_name         TEXT,
+  description           TEXT
+);
