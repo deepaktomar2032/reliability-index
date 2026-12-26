@@ -6,3 +6,14 @@ CREATE TABLE users (
   updated_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
   provider_id  TEXT NOT NULL UNIQUE
 );
+
+CREATE TABLE accounts (
+  id           UUID PRIMARY KEY DEFAULT uuidv7(),
+  created_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
+  provider_id  TEXT NOT NULL UNIQUE,
+  user_id      UUID NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  type         TEXT NOT NULL,
+  currency     TEXT NOT NULL CHECK (char_length(currency) = 3)
+);
+CREATE INDEX idx_accounts_user ON accounts (user_id);
