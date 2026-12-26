@@ -9,6 +9,6 @@ Requires Node.js 22.
 
 ```bash
 npm ci
-cp .env.example .env
+cp .env.example .env          # fill in the values; the Banking API URL is in challenge.md
 npm run start:dev             # http://localhost:3000
 ```

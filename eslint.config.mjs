@@ -3,7 +3,7 @@ import eslintConfigPrettier from 'eslint-config-prettier'
 import tseslint from 'typescript-eslint'
 
 export default tseslint.config(
-    { ignores: ['dist/**', 'eslint.config.mjs'] },
+    { ignores: ['dist/**', 'eslint.config.mjs', 'src/banking-api/external/banking-api.zod.ts'] },
     eslint.configs.recommended,
     ...tseslint.configs.recommended,
     eslintConfigPrettier,
@@ -37,5 +37,9 @@ export default tseslint.config(
                 { variableDeclaration: true, parameter: true, arrowParameter: true, propertyDeclaration: true }
             ]
         }
+    },
+    {
+        files: ['src/**/*.schema.ts'],
+        rules: { '@typescript-eslint/typedef': ['error', { parameter: true, arrowParameter: true }] }
     }
 )

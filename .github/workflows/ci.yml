@@ -52,3 +52,30 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+
+  test-unit:
+    name: Unit Tests (${{ matrix.timezone }})
+    needs: [lint, typecheck]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        include:
+          - timezone: UTC
+            offset: 0
+          - timezone: Europe/Berlin
+            offset: -60
+          - timezone: Asia/Tokyo
+            offset: -540
+    env:
+      TZ: ${{ matrix.timezone }}
+      EXPECTED_TZ_OFFSET: ${{ matrix.offset }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run test:unit
