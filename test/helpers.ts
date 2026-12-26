@@ -8,7 +8,10 @@ import { KNEX_CONNECTION } from 'src/database/database.module'
 import { DateTimeService } from 'src/shared/date-time/date-time.service'
 import { SYNC_CONFIG } from 'src/sync/sync.config'
 
-import type { MockAccount, UpstreamCategory, UpstreamRow } from './helpers.types'
+import recordedAccounts from './fixtures/user_1001/accounts.json'
+import recordedCategories from './fixtures/user_1001/categories.json'
+import recordedPages from './fixtures/user_1001/pages.json'
+import type { MockAccount, RecordedPage, RecordedPages, UpstreamCategory, UpstreamRow } from './helpers.types'
 
 export const BANK_URL: string = 'http://bank.test'
 export const HISTORY_START: string = SYNC_CONFIG.historyStart
@@ -101,4 +104,15 @@ export function mockPages(accountId: string, to: string, pages: UpstreamRow[][])
                 next_cursor: pageIndex < pages.length - 1 ? `c${pageIndex + 1}` : null
             })
     })
+}
+
+export function mockRecordedUser1001(): void {
+    nock(BANK_URL).get('/dictionaries/merchant-categories').reply(HttpStatus.OK, recordedCategories)
+    nock(BANK_URL).get('/users/user_1001/accounts').reply(HttpStatus.OK, recordedAccounts)
+
+    for (const [accountId, pages] of Object.entries(recordedPages as RecordedPages)) {
+        pages.forEach((page: RecordedPage): void => {
+            nock(BANK_URL).get(`/accounts/${accountId}/transactions`).query(page.query).reply(HttpStatus.OK, page.body)
+        })
+    }
 }

@@ -3,3 +3,6 @@
 
 ### Sync
 POST {{baseUrl}}/users/{{userId}}/sync
+
+### Reliability Index
+GET {{baseUrl}}/users/{{userId}}/reliability?as_of=2026-02-20

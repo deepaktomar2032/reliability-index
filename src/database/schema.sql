@@ -26,6 +26,7 @@ CREATE TABLE merchant_categories (
   name            TEXT NOT NULL,
   category_group  TEXT NOT NULL
 );
+CREATE INDEX idx_merchant_categories_group_code ON merchant_categories (category_group, code);
 
 CREATE TABLE transactions (
   id                    UUID PRIMARY KEY DEFAULT uuidv7(),
@@ -40,6 +41,8 @@ CREATE TABLE transactions (
   merchant_name         TEXT,
   description           TEXT
 );
+CREATE INDEX idx_transactions_account_date ON transactions (account_id, transaction_date)
+  INCLUDE (amount_cents, merchant_category_id, provider_id);
 
 -- One row per completed sync; a failed sync writes nothing.
 CREATE TABLE sync_logs (
@@ -54,3 +57,4 @@ CREATE TABLE sync_logs (
   duplicate_transaction_count  INT NOT NULL CHECK (duplicate_transaction_count >= 0),
   CHECK (from_date <= to_date)
 );
+CREATE INDEX idx_sync_logs_user_dates ON sync_logs (user_id, from_date, to_date);

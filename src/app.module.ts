@@ -5,6 +5,7 @@ import { randomUUID } from 'node:crypto'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 
 import { DatabaseModule } from './database/database.module'
+import { ReliabilityModule } from './reliability/reliability.module'
 import { env } from './shared/env'
 import { AllExceptionsFilter } from './shared/errors/all-exceptions.filter'
 import { SyncModule } from './sync/sync.module'
@@ -25,7 +26,8 @@ import { SyncModule } from './sync/sync.module'
             }
         }),
         DatabaseModule,
-        SyncModule
+        SyncModule,
+        ReliabilityModule
     ],
     providers: [{ provide: APP_FILTER, useClass: AllExceptionsFilter }]
 })
