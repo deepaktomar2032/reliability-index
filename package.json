@@ -1,0 +1,44 @@
+{
+  "name": "thin-file-reliability-index",
+  "version": "0.1.0",
+  "description": "Explainable Reliability Index (0-100) for thin-file users, computed from synced bank transactions.",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "nest build",
+    "start": "nest start",
+    "start:dev": "nest start --watch",
+    "start:prod": "node dist/main",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "format": "prettier --write \"{src,test}/**/*.ts\" \"*.{js,mjs}\"",
+    "format:check": "prettier --check \"{src,test}/**/*.ts\" \"*.{js,mjs}\""
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.2.14",
+    "@nestjs/core": "^11.2.14",
+    "@nestjs/platform-express": "^11.2.14",
+    "@opentelemetry/auto-instrumentations-node": "^0.85.0",
+    "@opentelemetry/sdk-node": "^0.303.0",
+    "moment-timezone": "^0.6.6",
+    "nestjs-pino": "^5.3.2",
+    "pino": "^10.4.0",
+    "pino-http": "^11.0.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@nestjs/cli": "^11.0.24",
+    "@trivago/prettier-plugin-sort-imports": "^6.1.2",
+    "@types/node": "^22.20.8",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.2.0",
+    "prettier": "^3.10.3",
+    "typescript": "~5.9",
+    "typescript-eslint": "^8.76.0"
+  }
+}
