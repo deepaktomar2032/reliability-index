@@ -1,0 +1,1 @@
+-- Runs once at startup on a fresh in-memory database. Every table starts with id, created_at, updated_at.

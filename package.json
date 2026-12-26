@@ -18,13 +18,17 @@
     "format:check": "prettier --check \"{src,test}/**/*.ts\" \"*.{js,mjs}\""
   },
   "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
     "@nestjs/common": "^11.2.14",
     "@nestjs/core": "^11.2.14",
     "@nestjs/platform-express": "^11.2.14",
     "@opentelemetry/auto-instrumentations-node": "^0.85.0",
     "@opentelemetry/sdk-node": "^0.303.0",
+    "knex": "^3.3.0",
+    "knex-pglite": "^0.14.0",
     "moment-timezone": "^0.6.6",
     "nestjs-pino": "^5.3.2",
+    "objection": "^3.9.6",
     "pino": "^10.4.0",
     "pino-http": "^11.0.0",
     "reflect-metadata": "^0.2.2",

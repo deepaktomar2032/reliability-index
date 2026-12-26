@@ -3,6 +3,7 @@ import { LoggerModule } from 'nestjs-pino'
 import { randomUUID } from 'node:crypto'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 
+import { DatabaseModule } from './database/database.module'
 import { env } from './shared/env'
 
 @Module({
@@ -19,7 +20,8 @@ import { env } from './shared/env'
                     return requestId
                 }
             }
-        })
+        }),
+        DatabaseModule
     ]
 })
 export class AppModule {}
