@@ -40,3 +40,17 @@ CREATE TABLE transactions (
   merchant_name         TEXT,
   description           TEXT
 );
+
+-- One row per completed sync; a failed sync writes nothing.
+CREATE TABLE sync_logs (
+  id                           UUID PRIMARY KEY DEFAULT uuidv7(),
+  created_at                   TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at                   TIMESTAMPTZ NOT NULL DEFAULT now(),
+  user_id                      UUID NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  from_date                    DATE NOT NULL,
+  to_date                      DATE NOT NULL,
+  account_count                INT NOT NULL CHECK (account_count >= 0),
+  new_transaction_count        INT NOT NULL CHECK (new_transaction_count >= 0),
+  duplicate_transaction_count  INT NOT NULL CHECK (duplicate_transaction_count >= 0),
+  CHECK (from_date <= to_date)
+);
