@@ -1,10 +1,13 @@
 import { Module } from '@nestjs/common'
+import { APP_FILTER } from '@nestjs/core'
 import { LoggerModule } from 'nestjs-pino'
 import { randomUUID } from 'node:crypto'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 
 import { DatabaseModule } from './database/database.module'
 import { env } from './shared/env'
+import { AllExceptionsFilter } from './shared/errors/all-exceptions.filter'
+import { SyncModule } from './sync/sync.module'
 
 @Module({
     imports: [
@@ -21,7 +24,9 @@ import { env } from './shared/env'
                 }
             }
         }),
-        DatabaseModule
-    ]
+        DatabaseModule,
+        SyncModule
+    ],
+    providers: [{ provide: APP_FILTER, useClass: AllExceptionsFilter }]
 })
 export class AppModule {}

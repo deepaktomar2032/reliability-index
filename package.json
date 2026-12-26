@@ -15,8 +15,9 @@
     "typecheck": "tsc --noEmit",
     "test": "TZ=UTC EXPECTED_TZ_OFFSET=0 vitest run && TZ=Europe/Berlin EXPECTED_TZ_OFFSET=-60 vitest run && TZ=Asia/Tokyo EXPECTED_TZ_OFFSET=-540 vitest run",
     "test:unit": "vitest run src",
+    "test:e2e": "vitest run test",
     "generate:banking-api": "orval --config orval.config.js",
-    "lint": "eslint src",
+    "lint": "eslint src test",
     "format": "prettier --write \"{src,test}/**/*.ts\" \"*.{js,mjs}\"",
     "format:check": "prettier --check \"{src,test}/**/*.ts\" \"*.{js,mjs}\""
   },
@@ -42,12 +43,17 @@
   "devDependencies": {
     "@eslint/js": "^9.39.5",
     "@nestjs/cli": "^11.0.24",
+    "@nestjs/testing": "^11.2.14",
     "@trivago/prettier-plugin-sort-imports": "^6.1.2",
+    "@types/express": "^5.0.6",
     "@types/node": "^22.20.8",
+    "@types/supertest": "^7.2.1",
     "eslint": "^9.39.5",
     "eslint-config-prettier": "^10.2.0",
+    "nock": "^14.0.17",
     "orval": "^8.54.0",
     "prettier": "^3.10.3",
+    "supertest": "^7.3.2",
     "typescript": "~5.9",
     "typescript-eslint": "^8.76.0",
     "vitest": "^5.1.2"

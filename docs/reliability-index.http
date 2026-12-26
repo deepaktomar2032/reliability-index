@@ -1,0 +1,5 @@
+@baseUrl = http://localhost:3000/api
+@userId = user_1001
+
+### Sync
+POST {{baseUrl}}/users/{{userId}}/sync

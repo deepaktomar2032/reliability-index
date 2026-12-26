@@ -23,3 +23,7 @@ export function parseCalendarDate(value: unknown): CalendarDate | null {
 
     return toCalendarDate(parsed)
 }
+
+export function toUtcCalendarDate(now: Date): CalendarDate {
+    return toCalendarDate(moment.utc(now))
+}
