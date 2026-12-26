@@ -17,3 +17,12 @@ CREATE TABLE accounts (
   currency     TEXT NOT NULL CHECK (char_length(currency) = 3)
 );
 CREATE INDEX idx_accounts_user ON accounts (user_id);
+
+CREATE TABLE merchant_categories (
+  id              UUID PRIMARY KEY DEFAULT uuidv7(),
+  created_at      TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at      TIMESTAMPTZ NOT NULL DEFAULT now(),
+  code            TEXT NOT NULL UNIQUE,
+  name            TEXT NOT NULL,
+  category_group  TEXT NOT NULL
+);
