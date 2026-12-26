@@ -1,12 +1,14 @@
 import { Global, Module, type Provider } from '@nestjs/common'
 import type { Knex } from 'knex'
 
+import { UserModel } from 'src/user/models/user.model'
+
 import { DatabaseConnection } from './database-connection'
 import type { BaseModel } from './models/base.model'
 
 export const KNEX_CONNECTION: string = 'KnexConnection'
 
-const MODELS: (typeof BaseModel)[] = []
+const MODELS: (typeof BaseModel)[] = [UserModel]
 
 const MODEL_PROVIDERS: Provider[] = MODELS.map((model: typeof BaseModel): Provider => ({
     provide: model.name,
